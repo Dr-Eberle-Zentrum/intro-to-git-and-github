@@ -94,6 +94,8 @@ on:
 jobs:
   spellcheck: # run the action
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
         with:
