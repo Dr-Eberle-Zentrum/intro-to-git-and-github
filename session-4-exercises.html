@@ -336,18 +336,7 @@ works.</p>
 </div>
 </div>
 <div class="section level3">
-<h3 id="level-2-improve-your-site">Level 2 — Improve your site<a class="anchor" aria-label="anchor" href="#level-2-improve-your-site"></a></h3>
-<ol style="list-style-type: decimal"><li>Edit your <code>README.md</code> to make it look better as a web
-page:
-<ul><li>Add a main heading (<code># My Project Page</code>).</li>
-<li>Add sections with subheadings.</li>
-<li>Include a link to your GitHub profile.</li>
-</ul></li>
-<li>Commit and push the changes.</li>
-<li>Wait for the site to rebuild and check the updated page.</li>
-</ol></div>
-<div class="section level3">
-<h3 id="level-3-add-a-separate-page">Level 3 — Add a separate page<a class="anchor" aria-label="anchor" href="#level-3-add-a-separate-page"></a></h3>
+<h3 id="level-2-add-a-separate-page">Level 2 — Add a separate page<a class="anchor" aria-label="anchor" href="#level-2-add-a-separate-page"></a></h3>
 <ol style="list-style-type: decimal"><li><p>Create a new file <code>about.md</code> with information about
 yourself.</p></li>
 <li>
@@ -369,7 +358,7 @@ site.</p></li>
   Minimal HTML alternative
   </h3>
 </button>
-<div id="collapseSpoiler1" class="accordion-collapse collapse" aria-labelledby="headingSpoiler1" data-bs-parent="#accordionSpoiler1">
+<div id="collapseSpoiler1" class="accordion-collapse collapse" data-bs-parent="#accordionSpoiler1" aria-labelledby="headingSpoiler1">
 <div class="accordion-body">
 <p>If you want more control, create an <code>index.html</code> file:</p>
 <div class="codewrapper sourceCode" id="cb2">
@@ -388,7 +377,8 @@ site.</p></li>
 <span id="cb2-11"><a href="#cb2-11" tabindex="-1" aria-label="code-block-2-11"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre>
 </div>
 <p>Note: if <code>index.html</code> exists, GitHub Pages will use it
-instead of <code>README.md</code>.</p>
+instead of <code>README.md</code>. The same holds for an
+<code>index.md</code> file.</p>
 </div>
 </div>
 </div>
@@ -397,7 +387,9 @@ instead of <code>README.md</code>.</p>
 </section><section><h2 class="section-heading" id="task-2-github-actions-spell-check">Task 2: GitHub Actions — Spell Check<a class="anchor" aria-label="anchor" href="#task-2-github-actions-spell-check"></a></h2>
 <hr class="half-width"><div class="section level3">
 <h3 id="level-1-add-a-spell-check-workflow">Level 1 — Add a spell-check workflow<a class="anchor" aria-label="anchor" href="#level-1-add-a-spell-check-workflow"></a></h3>
-<ol style="list-style-type: decimal"><li>On GitHub, click <strong>Add file → Create new file</strong>.</li>
+<ol style="list-style-type: decimal"><li>
+<em>On GitHub</em>, click <strong>Add file → Create new
+file</strong>.</li>
 <li>Name the file <code>.github/workflows/spellcheck.yml</code> (GitHub
 will create the directories automatically).</li>
 <li>Paste the following content:</li>
@@ -468,15 +460,14 @@ that is expected! You have successfully triggered a GitHub Action.</p>
 <li>Commit and push again.</li>
 <li>The workflow will re-run automatically on the updated PR.</li>
 <li>Verify that the workflow passes (green check mark).</li>
-</ol></div>
-<div class="section level3">
-<h3 id="level-4-setting-of-spell-checker">Level 4 — Setting of spell checker<a class="anchor" aria-label="anchor" href="#level-4-setting-of-spell-checker"></a></h3>
-<p>In order to change settings of our spell checker, we have to
-investigate the <a href="https://github.com/streetsidesoftware/cspell-action" class="external-link">spell checker
-action’s documentation</a></p>
-<ul><li>setup your spell checker, such that it only checks <code>.md</code>
-and <code>.txt</code> files</li>
-</ul><div id="accordionSpoiler2" class="accordion spoiler-accordion accordion-flush">
+<li>When the spell checking workflow passes:
+<ul><li>merge the pull request</li>
+<li>delete the temporary branch</li>
+<li>change the branch in <em>GitHub Desktop</em> back to
+<code>main</code> (such that you upcoming changes are not in the stale
+merged branch)</li>
+</ul></li>
+</ol><div id="accordionSpoiler2" class="accordion spoiler-accordion accordion-flush">
 <div class="accordion-item">
 <button class="accordion-button spoiler-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSpoiler2" aria-expanded="false" aria-controls="collapseSpoiler2">
   <h3 class="accordion-header" id="headingSpoiler2">
@@ -484,7 +475,7 @@ and <code>.txt</code> files</li>
   Where to find workflow results
   </h3>
 </button>
-<div id="collapseSpoiler2" class="accordion-collapse collapse" aria-labelledby="headingSpoiler2" data-bs-parent="#accordionSpoiler2">
+<div id="collapseSpoiler2" class="accordion-collapse collapse" data-bs-parent="#accordionSpoiler2" aria-labelledby="headingSpoiler2">
 <div class="accordion-body">
 <ol style="list-style-type: decimal"><li>Go to the <strong>Actions</strong> tab in your repository.</li>
 <li>Click on the workflow run to see details.</li>
@@ -497,7 +488,56 @@ bottom.</li>
 </div>
 </div>
 <hr></div>
-</section><section><h2 class="section-heading" id="task-3-wrap-up-and-reflection">Task 3: Wrap-Up and Reflection<a class="anchor" aria-label="anchor" href="#task-3-wrap-up-and-reflection"></a></h2>
+</section><section><h2 class="section-heading" id="task-3-github-copilot-in-action">Task 3: GitHub Copilot in action<a class="anchor" aria-label="anchor" href="#task-3-github-copilot-in-action"></a></h2>
+<hr class="half-width"><p>GitHub Copilot is the AI agent integrated in the GitHub Website. It
+can be addressed online e.g. in Issues or Pull Requests to solve
+respective tasks in the same way as a collaborator could be
+assigned/addressed.</p>
+<div class="section level3">
+<h3 id="level-1-issue-concerning-the-settings-of-the-spell-checker">Level 1 — Issue concerning the settings of the spell checker<a class="anchor" aria-label="anchor" href="#level-1-issue-concerning-the-settings-of-the-spell-checker"></a></h3>
+<p>We want to change our spell checking workflow such that it runs on
+<code>.md</code> and <code>.txt</code> files only and ignores all other
+files.</p>
+<p>Thus, we would have to investigate the <a href="https://github.com/streetsidesoftware/cspell-action" class="external-link">spell checker
+action’s documentation</a> to do this on our own.</p>
+<p>To better plan (and delegate) the task, we create a new issue that
+defines it:</p>
+<ul><li>setup your spell checker GitHub Action workflow, such that it only
+checks <code>.md</code> and <code>.txt</code> files</li>
+<li>workflow documentation is found at <a href="https://github.com/streetsidesoftware/cspell-action" class="external-link uri">https://github.com/streetsidesoftware/cspell-action</a>
+</li>
+<li>don’t change anything unrelated the file type settings</li>
+</ul></div>
+<div class="section level3">
+<h3 id="level-2---assign-github-copilot">Level 2 - Assign GitHub Copilot<a class="anchor" aria-label="anchor" href="#level-2---assign-github-copilot"></a></h3>
+<p>Use the “Assignment” settings of the issue to delegate the task to
+the AI agent.</p>
+<p>This will trigger the following:</p>
+<ul><li>the agent will investigate the task</li>
+<li>open a new task-specific branch (if none to extend is
+specified)</li>
+<li>open a pull request for the branch (where all subsequent
+communication and documentation is done)</li>
+<li>start working on the task</li>
+<li>send you a review request (for the pull request) once it is done
+solving the issue</li>
+</ul><p>Thus, after task assignment, you can switch to the Pull Request view
+and follow the process.</p>
+</div>
+<div class="section level3">
+<h3 id="level-3---request-changes">Level 3 - Request changes<a class="anchor" aria-label="anchor" href="#level-3---request-changes"></a></h3>
+<p>Once the task is solved, review the results.</p>
+<p>Request another change by</p>
+<ul><li>adding a comment addressing the <code>@copilot</code>
+<ul><li>therein, request that the yaml file should be extended by inline
+comments to increase readability for humans</li>
+</ul></li>
+</ul><p>Follow the copilot agent’s workflow in the <strong>Agents</strong>
+view on GitHub.</p>
+<p>Once the changes are implemented, merge and close the pull request
+(and delete the copilot’s branch).</p>
+<hr></div>
+</section><section><h2 class="section-heading" id="task-4-wrap-up-and-reflection">Task 4: Wrap-Up and Reflection<a class="anchor" aria-label="anchor" href="#task-4-wrap-up-and-reflection"></a></h2>
 <hr class="half-width"><div class="section level3">
 <h3 id="level-1-review-your-learning">Level 1 — Review your learning<a class="anchor" aria-label="anchor" href="#level-1-review-your-learning"></a></h3>
 <p>Write a short summary (3–5 sentences) in your <code>README.md</code>
