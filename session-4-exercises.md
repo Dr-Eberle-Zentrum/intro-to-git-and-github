@@ -31,16 +31,7 @@ URL. Share the link with your partner to confirm it works.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-### Level 2 — Improve your site
-
-1. Edit your `README.md` to make it look better as a web page:
-   - Add a main heading (`# My Project Page`).
-   - Add sections with subheadings.
-   - Include a link to your GitHub profile.
-2. Commit and push the changes.
-3. Wait for the site to rebuild and check the updated page.
-
-### Level 3 — Add a separate page
+### Level 2 — Add a separate page
 
 1. Create a new file `about.md` with information about yourself.
 2. Add a link from `README.md` to `about.md`:
@@ -71,7 +62,7 @@ If you want more control, create an `index.html` file:
 </html>
 ```
 
-Note: if `index.html` exists, GitHub Pages will use it instead of `README.md`.
+Note: if `index.html` exists, GitHub Pages will use it instead of `README.md`. The same holds for an `index.md` file.
 
 ::::::::::::::::::::::::
 
@@ -81,7 +72,7 @@ Note: if `index.html` exists, GitHub Pages will use it instead of `README.md`.
 
 ### Level 1 — Add a spell-check workflow
 
-1. On GitHub, click **Add file → Create new file**.
+1. *On GitHub*, click **Add file → Create new file**.
 2. Name the file `.github/workflows/spellcheck.yml` (GitHub will create the
    directories automatically).
 3. Paste the following content:
@@ -140,14 +131,10 @@ expected! You have successfully triggered a GitHub Action.
 2. Commit and push again.
 3. The workflow will re-run automatically on the updated PR.
 4. Verify that the workflow passes (green check mark).
-
-
-### Level 4 — Setting of spell checker
-
-In order to change settings of our spell checker, we
-have to investigate the [spell checker action's documentation](https://github.com/streetsidesoftware/cspell-action)
-
-- setup your spell checker, such that it only checks `.md` and `.txt` files
+5. When the spell checking workflow passes:
+   - merge the pull request
+   - delete the temporary branch
+   - change the branch in *GitHub Desktop* back to `main` (such that you upcoming changes are not in the stale merged branch)
 
 :::::::::::::::: spoiler
 
@@ -162,7 +149,53 @@ have to investigate the [spell checker action's documentation](https://github.co
 
 ---
 
-## Task 3: Wrap-Up and Reflection
+## Task 3: GitHub Copilot in action
+
+GitHub Copilot is the AI agent integrated in the GitHub Website.
+It can be addressed online e.g. in Issues or Pull Requests to solve respective tasks in the same way as a collaborator could be assigned/addressed.
+
+### Level 1 — Issue concerning the settings of the spell checker
+
+We want to change our spell checking workflow such that it runs on `.md` and `.txt` files only and ignores all other files.
+
+Thus, we would have to investigate the [spell checker action's documentation](https://github.com/streetsidesoftware/cspell-action) to do this on our own.
+
+To better plan (and delegate) the task, we create a new issue that defines it:
+
+- setup your spell checker GitHub Action workflow, such that it only checks `.md` and `.txt` files
+- workflow documentation is found at https://github.com/streetsidesoftware/cspell-action
+- don't change anything unrelated the file type settings
+
+### Level 2 - Assign GitHub Copilot
+
+Use the "Assignment" settings of the issue to delegate the task to the AI agent.
+
+This will trigger the following:
+
+- the agent will investigate the task
+- open a new task-specific branch (if none to extend is specified)
+- open a pull request for the branch (where all subsequent communication and documentation is done)
+- start working on the task
+- send you a review request (for the pull request) once it is done solving the issue
+
+Thus, after task assignment, you can switch to the Pull Request view and follow the process.
+
+### Level 3 - Request changes
+
+Once the task is solved, review the results.
+
+Request another change by 
+
+- adding a comment addressing the `@copilot`
+  - therein, request that the yaml file should be extended by inline comments to increase readability for humans
+ 
+Follow the copilot agent's workflow in the **Agents** view on GitHub.
+
+Once the changes are implemented, merge and close the pull request (and delete the copilot's branch).
+
+---
+
+## Task 4: Wrap-Up and Reflection
 
 ### Level 1 — Review your learning
 
